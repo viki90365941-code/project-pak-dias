@@ -1,0 +1,143 @@
+import { useCallback, useEffect, useState, ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { api, fileUrl } from './api';
+import { ORDER_STATUS, PAYMENT_STATUS, type Pkg } from './types';
+import { rupiah } from './util';
+
+export const cn = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
+
+/** Logo brand. Taruh logo asli di web/public/logo.png — otomatis dipakai tanpa diubah. Jika belum ada, tampil logo sementara. */
+export function Logo({ className = 'h-10', dark = false }: { className?: string; dark?: boolean }) {
+  const [fallback, setFallback] = useState(false);
+  if (!fallback) return <img src="/logo.png" alt="Oedien Sovista" className={cn(className, 'w-auto object-contain')} onError={() => setFallback(true)} />;
+  return (
+    <span className={cn('inline-flex items-center gap-2', className)}>
+      <svg viewBox="0 0 64 64" className="h-full aspect-square"><rect width="64" height="64" rx="16" fill="#1E1B16" /><path d="M32 12 10 44h44L32 12Z" fill="none" stroke="#C9A227" strokeWidth="4" strokeLinejoin="round" /><path d="M32 12v32M22 44c0-8 4-14 10-32 6 18 10 24 10 32" fill="none" stroke="#C9A227" strokeWidth="3" /></svg>
+      <span className={cn('font-serif text-lg font-bold leading-none', dark ? 'text-cream' : 'text-ink')}>Oedien<br /><span className="text-gold">Sovista</span></span>
+    </span>
+  );
+}
+
+export function TentArt({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 400 260" className={className} aria-hidden>
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stopColor="#E9D58B" /><stop offset="1" stopColor="#C9A227" /></linearGradient></defs>
+      <path d="M20 230h360" stroke="#C9A227" strokeWidth="3" strokeLinecap="round" opacity=".5" />
+      <path d="M200 30 60 130h280L200 30Z" fill="url(#g)" opacity=".95" />
+      <path d="M60 130v100M340 130v100M130 130v100M270 130v100M200 30v200" stroke="#1E1B16" strokeWidth="5" strokeLinecap="round" />
+      <path d="M60 130q35 28 70 0t70 0 70 0 70 0" fill="#F8F5F0" stroke="#1E1B16" strokeWidth="3" />
+      {[90, 130, 170, 230, 270, 310].map((x) => <circle key={x} cx={x} cy="165" r="5" fill="#B8325A" />)}
+    </svg>
+  );
+}
+
+export const Spinner = ({ label = 'Memuat…' }: { label?: string }) => (
+  <div className="flex flex-col items-center justify-center gap-3 py-16 text-ink-mute">
+    <div className="h-9 w-9 animate-spin rounded-full border-4 border-gold/30 border-t-gold" /><span className="text-sm">{label}</span>
+  </div>
+);
+export const Skeleton = ({ className = '' }: { className?: string }) => <div className={cn('animate-pulse rounded-2xl bg-ink/10', className)} />;
+
+export function Empty({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
+      <TentArt className="h-24 opacity-70" />
+      <p className="font-serif text-lg font-semibold">{title}</p>
+      {hint && <p className="max-w-xs text-sm text-ink-mute">{hint}</p>}
+      {action}
+    </div>
+  );
+}
+export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  return (
+    <div className="mx-auto my-8 max-w-md rounded-3xl bg-rose-soft p-6 text-center">
+      <p className="text-sm text-rose">{message}</p>
+      {onRetry && <button className="btn btn-dark mt-4" onClick={onRetry}>Coba lagi</button>}
+    </div>
+  );
+}
+
+export function useFetch<T>(path: string | null) {
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(!!path);
+  const reload = useCallback(async () => {
+    if (!path) return;
+    setLoading(true); setError('');
+    try { setData(await api<T>('GET', path)); } catch (e: any) { setError(e.message); } finally { setLoading(false); }
+  }, [path]);
+  useEffect(() => { reload(); }, [reload]);
+  return { data, error, loading, reload, setData };
+}
+
+export function Modal({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-4" onClick={onClose}>
+      <div className={cn('pop flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-cream sm:rounded-3xl', wide ? 'sm:max-w-3xl' : 'sm:max-w-lg')} onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
+          <h3 className="text-lg font-bold">{title}</h3>
+          <button aria-label="Tutup" className="rounded-full p-2 hover:bg-ink/10" onClick={onClose}>✕</button>
+        </div>
+        <div className="overflow-y-auto p-5" style={{ paddingBottom: 'calc(var(--safe-b) + 20px)' }}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export function Lightbox({ src, onClose }: { src: string; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-3" onClick={onClose}>
+      <img src={src} alt="" className="max-h-full max-w-full rounded-xl object-contain" />
+      <button className="absolute right-4 rounded-full bg-white/20 px-3 py-2 text-white" style={{ top: 'calc(var(--safe-t) + 12px)' }}>✕</button>
+    </div>
+  );
+}
+
+const tone: Record<string, string> = {
+  MENUNGGU_KONFIRMASI: 'bg-amber-100 text-amber-800', DIKONFIRMASI: 'bg-sky-100 text-sky-800', MENUNGGU_PEMBAYARAN: 'bg-orange-100 text-orange-800',
+  PEMBAYARAN_DITERIMA: 'bg-emerald-100 text-emerald-800', PERSIAPAN: 'bg-indigo-100 text-indigo-800', SEDANG_DIPASANG: 'bg-violet-100 text-violet-800',
+  ACARA_BERLANGSUNG: 'bg-fuchsia-100 text-fuchsia-800', SELESAI: 'bg-emerald-200 text-emerald-900', DIBATALKAN: 'bg-rose-soft text-rose',
+  BELUM_BAYAR: 'bg-stone-200 text-stone-700', MENUNGGU_VERIFIKASI: 'bg-amber-100 text-amber-800', DIBAYAR: 'bg-emerald-100 text-emerald-800', DITOLAK: 'bg-rose-soft text-rose',
+};
+export const StatusBadge = ({ status, payment = false }: { status: string; payment?: boolean }) => (
+  <span className={cn('inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold', tone[status] || 'bg-stone-200')}>
+    {(payment ? PAYMENT_STATUS : ORDER_STATUS)[status] || status}
+  </span>
+);
+
+export function PackageCard({ p }: { p: Pkg }) {
+  return (
+    <article className="card fade-in group overflow-hidden transition hover:-translate-y-1">
+      <Link to={`/paket/${p.id}`} className="relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-gold-soft to-cream-deep">
+        {p.cover ? <img src={fileUrl(p.cover)} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          : <div className="flex h-full items-center justify-center"><TentArt className="h-3/4" /></div>}
+        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold backdrop-blur">{p.category}</span>
+        {p.is_popular && <span className="absolute right-3 top-3 rounded-full bg-rose px-3 py-1 text-xs font-bold text-white">Populer</span>}
+        <span className="absolute bottom-3 left-3 rounded-full bg-ink px-3 py-1 text-xs font-bold text-gold-light">{rupiah(p.price)}</span>
+      </Link>
+      <div className="space-y-3 p-5">
+        <div>
+          <h3 className="text-xl font-bold">{p.name}</h3>
+          <p className="mt-1 line-clamp-2 text-sm text-ink-mute">{p.description}</p>
+        </div>
+        <p className="text-xs text-ink-soft">👥 {p.capacity} tamu · 📐 {p.size || '-'} · ✔ {p.item_count} item</p>
+        <div className="flex gap-2">
+          <Link to={`/paket/${p.id}`} className="btn btn-ghost flex-1 !px-3">Lihat Detail</Link>
+          <Link to={`/booking?paket=${p.id}`} className="btn btn-gold flex-1 !px-3">Sewa Sekarang</Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export const PackageSkeletons = () => (
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-80" />)}</div>
+);
+export const Field = ({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) => (
+  <label className="block"><span className="label">{label}</span>{children}{hint && <span className="mt-1 block text-xs text-ink-mute">{hint}</span>}</label>
+);
