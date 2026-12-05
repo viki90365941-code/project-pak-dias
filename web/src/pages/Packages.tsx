@@ -11,9 +11,9 @@ export default function Packages() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="text-3xl font-bold">Pilihan Paket Tenda</h1>
-      <p className="mt-1 text-ink-mute">Pilih paket yang paling pas untuk hari spesialmu.</p>
+      <p className="mt-1 text-ivory-mute">Pilih paket yang paling pas untuk hari spesialmu.</p>
       <div className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4">
-        {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={cn('whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition', cat === c ? 'bg-ink text-cream' : 'bg-white hover:bg-gold-soft')}>{c}</button>)}
+        {cats.map((c) => <button key={c} onClick={() => setCat(c)} className={cn('whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition', cat === c ? 'bg-gold text-night' : 'bg-panel hover:bg-gold/15')}>{c}</button>)}
       </div>
       <div className="mt-6">
         {loading ? <PackageSkeletons /> : error ? <ErrorBox message={error} onRetry={reload} /> : shown.length === 0 ? <Empty title="Belum ada paket" hint="Paket akan tampil di sini setelah admin menambahkannya." /> :

@@ -22,9 +22,9 @@ export function AdminOrders() {
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.orders.length ? <Empty title="Belum ada pesanan" /> :
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="text-xs uppercase text-ink-mute"><tr>{['ID', 'Customer', 'Paket', 'Tanggal Acara', 'Lokasi', 'Total', 'Status', 'Dipesan'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
-            <tbody className="divide-y divide-ink/10">{data.orders.map((o) => (
-              <tr key={o.id} className="cursor-pointer hover:bg-cream" onClick={() => setSel(o)}>
+            <thead className="text-xs uppercase text-ivory-mute"><tr>{['ID', 'Customer', 'Paket', 'Tanggal Acara', 'Lokasi', 'Total', 'Status', 'Dipesan'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
+            <tbody className="divide-y divide-ivory/10">{data.orders.map((o) => (
+              <tr key={o.id} className="cursor-pointer hover:bg-ivory/5" onClick={() => setSel(o)}>
                 <td className="px-4 py-3 font-semibold">{o.code}</td><td className="px-4 py-3">{o.customer_name}</td><td className="px-4 py-3">{o.package_name} ×{o.quantity}</td>
                 <td className="px-4 py-3">{fmtDate(o.event_date)}</td><td className="max-w-[200px] truncate px-4 py-3">{o.location}</td><td className="px-4 py-3">{rupiah(o.total_price)}</td>
                 <td className="px-4 py-3"><StatusBadge status={o.order_status} /></td><td className="px-4 py-3">{fmtDate(o.created_at)}</td></tr>))}</tbody>
@@ -43,7 +43,7 @@ function OrderModal({ order: o, onClose, onChange }: { order: Order; onClose: ()
   const rows: [string, string][] = [['ID', o.code], ['Customer', `${o.customer_name} (${o.customer_email})`], ['WhatsApp', o.phone], ['Alamat', o.address || '-'], ['Paket', `${o.package_name} × ${o.quantity}`], ['Tanggal', `${fmtDate(o.event_date)} · ${o.event_time}`], ['Jenis acara', o.event_type || '-'], ['Jumlah tamu', String(o.guest_count)], ['Lokasi', o.location], ['Catatan customer', o.notes || '-'], ['Total', rupiah(o.total_price)]];
   return (
     <Modal title={`Pesanan ${o.code}`} onClose={onClose} wide>
-      <dl className="space-y-2 text-sm">{rows.map(([k, v]) => <div key={k} className="flex justify-between gap-6"><dt className="text-ink-mute">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>)}</dl>
+      <dl className="space-y-2 text-sm">{rows.map(([k, v]) => <div key={k} className="flex justify-between gap-6"><dt className="text-ivory-mute">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>)}</dl>
       {o.event_latitude != null && o.event_longitude != null && <a className="btn btn-ghost mt-3 w-full" target="_blank" rel="noreferrer" href={mapsUrl(o.event_latitude, o.event_longitude)}>📍 Lihat titik lokasi</a>}
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="block"><span className="label">Status pesanan</span><select className="input" disabled={busy} value={o.order_status} onChange={(e) => act('status', e.target.value)}>{Object.entries(ORDER_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
@@ -64,12 +64,12 @@ export function AdminCustomers() {
       <h1 className="text-3xl font-bold">Kelola Customer</h1>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.customers.length ? <Empty title="Belum ada customer" /> :
         <div className="card overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="text-xs uppercase text-ink-mute"><tr>{['Nama', 'Email', 'WhatsApp', 'Pesanan', 'Pesanan Terakhir', 'Terdaftar', 'Status'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
-          <tbody className="divide-y divide-ink/10">{data.customers.map((c) => (
-            <tr key={c.id} className="cursor-pointer hover:bg-cream" onClick={() => setSel(c.id)}>
+          <thead className="text-xs uppercase text-ivory-mute"><tr>{['Nama', 'Email', 'WhatsApp', 'Pesanan', 'Pesanan Terakhir', 'Terdaftar', 'Status'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
+          <tbody className="divide-y divide-ivory/10">{data.customers.map((c) => (
+            <tr key={c.id} className="cursor-pointer hover:bg-ivory/5" onClick={() => setSel(c.id)}>
               <td className="px-4 py-3 font-semibold">{c.name}</td><td className="px-4 py-3">{c.email}</td><td className="px-4 py-3">{c.phone}</td><td className="px-4 py-3">{c.order_count}</td>
               <td className="px-4 py-3">{c.last_order_at ? fmtDate(c.last_order_at) : '-'}</td><td className="px-4 py-3">{fmtDate(c.created_at)}</td>
-              <td className="px-4 py-3"><span className={cn('rounded-full px-3 py-1 text-xs font-semibold', c.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-300')}>{c.is_active ? 'Aktif' : 'Nonaktif'}</span></td></tr>))}</tbody></table></div>}
+              <td className="px-4 py-3"><span className={cn('rounded-full px-3 py-1 text-xs font-semibold', c.is_active ? 'bg-emerald-400/15 text-emerald-300' : 'bg-ivory/10 text-ivory-soft')}>{c.is_active ? 'Aktif' : 'Nonaktif'}</span></td></tr>))}</tbody></table></div>}
       {sel && <CustomerModal id={sel} onClose={() => setSel(null)} onChanged={reload} />}
     </div>
   );
@@ -84,10 +84,10 @@ function CustomerModal({ id, onClose, onChanged }: { id: number; onClose: () => 
   return (
     <Modal title="Detail Customer" onClose={onClose} wide>
       {loading ? <Spinner /> : error || !data ? <ErrorBox message={error} onRetry={reload} /> : <div className="space-y-4">
-        <div><p className="text-xl font-bold">{data.customer.name}</p><p className="text-sm text-ink-mute">{data.customer.email} · {data.customer.phone}</p></div>
+        <div><p className="text-xl font-bold">{data.customer.name}</p><p className="text-sm text-ivory-mute">{data.customer.email} · {data.customer.phone}</p></div>
         <div className="flex gap-3"><Link className="btn btn-gold flex-1" to={`/admin/pesan?customer=${id}`}>💬 Chat</Link><button className="btn btn-ghost flex-1" onClick={toggle}>{data.customer.is_active ? 'Nonaktifkan akun' : 'Aktifkan akun'}</button></div>
         <h3 className="text-lg font-bold">Riwayat Pesanan</h3>
-        {!data.orders.length ? <p className="text-sm text-ink-mute">Belum ada pesanan.</p> : data.orders.map((o) => <div key={o.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3 text-sm"><div><p className="font-semibold">{o.code} · {o.package_name}</p><p className="text-xs text-ink-mute">{fmtDate(o.event_date)} · {rupiah(o.total_price)}</p></div><StatusBadge status={o.order_status} /></div>)}
+        {!data.orders.length ? <p className="text-sm text-ivory-mute">Belum ada pesanan.</p> : data.orders.map((o) => <div key={o.id} className="flex items-center justify-between gap-3 rounded-2xl bg-panel p-3 text-sm"><div><p className="font-semibold">{o.code} · {o.package_name}</p><p className="text-xs text-ivory-mute">{fmtDate(o.event_date)} · {rupiah(o.total_price)}</p></div><StatusBadge status={o.order_status} /></div>)}
       </div>}
     </Modal>
   );
@@ -105,8 +105,8 @@ export function AdminPayments() {
       <h1 className="text-3xl font-bold">Pembayaran</h1>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.payments.length ? <Empty title="Belum ada data pembayaran" /> :
         <div className="card overflow-x-auto"><table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="text-xs uppercase text-ink-mute"><tr>{['Pesanan', 'Customer', 'Nominal', 'Status Pesanan', 'Status Pembayaran'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
-          <tbody className="divide-y divide-ink/10">{data.payments.map((o) => (
+          <thead className="text-xs uppercase text-ivory-mute"><tr>{['Pesanan', 'Customer', 'Nominal', 'Status Pesanan', 'Status Pembayaran'].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
+          <tbody className="divide-y divide-ivory/10">{data.payments.map((o) => (
             <tr key={o.id}><td className="px-4 py-3 font-semibold">{o.code}</td><td className="px-4 py-3">{o.customer_name}</td><td className="px-4 py-3">{rupiah(o.payment_amount ?? o.total_price)}</td>
               <td className="px-4 py-3"><StatusBadge status={o.order_status} /></td>
               <td className="px-4 py-3"><select className="input !w-auto !py-2" value={o.payment_status} onChange={(e) => change(o, e.target.value)}>{Object.entries(PAYMENT_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></td></tr>))}</tbody></table></div>}
@@ -143,23 +143,23 @@ export function AdminMessages() {
     <div className="space-y-4">
       <h1 className={cn('text-3xl font-bold', !!sel && 'hidden md:block')}>Pesan Masuk</h1>
       <div className="card grid h-[calc(100dvh-220px)] min-h-[420px] overflow-hidden md:h-[calc(100dvh-150px)] md:grid-cols-[320px_1fr]">
-        <div className={cn('overflow-y-auto border-ink/10 md:border-r', !!sel && 'hidden md:block')}>
+        <div className={cn('overflow-y-auto border-ivory/10 md:border-r', !!sel && 'hidden md:block')}>
           {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.chats.length ? <Empty title="Belum ada percakapan" hint="Pesan dari customer akan muncul di sini." /> :
             data.chats.map((c) => (
-              <button key={c.customer_id} onClick={() => setSp({ customer: String(c.customer_id) })} className={cn('flex w-full items-center gap-3 border-b border-ink/5 px-4 py-3 text-left hover:bg-cream', sel === c.customer_id && 'bg-gold-soft')}>
-                <div className="relative"><div className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-sm font-bold text-gold-light">{initials(c.name)}</div><span className={cn('absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white', isOnline(c) ? 'bg-emerald-500' : 'bg-stone-400')} /></div>
-                <div className="min-w-0 flex-1"><div className="flex justify-between gap-2"><p className="truncate font-bold">{c.name}</p><span className="shrink-0 text-[10px] text-ink-mute">{fmtTime(c.last_at)}</span></div>
-                  <div className="flex items-center justify-between gap-2"><p className="truncate text-xs text-ink-mute">{c.last_message}</p>{c.unread > 0 && <span className="rounded-full bg-rose px-2 text-[10px] font-bold text-white">{c.unread}</span>}</div>
-                  {c.latest_order && <p className="truncate text-[10px] font-semibold text-gold-dark">Booking {c.latest_order.code}</p>}</div>
+              <button key={c.customer_id} onClick={() => setSp({ customer: String(c.customer_id) })} className={cn('flex w-full items-center gap-3 border-b border-ivory/5 px-4 py-3 text-left hover:bg-ivory/5', sel === c.customer_id && 'bg-gold-soft')}>
+                <div className="relative"><div className="flex h-11 w-11 items-center justify-center rounded-full bg-night-soft text-sm font-bold text-gold-light">{initials(c.name)}</div><span className={cn('absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-panel', isOnline(c) ? 'bg-emerald-500' : 'bg-ivory/30')} /></div>
+                <div className="min-w-0 flex-1"><div className="flex justify-between gap-2"><p className="truncate font-bold">{c.name}</p><span className="shrink-0 text-[10px] text-ivory-mute">{fmtTime(c.last_at)}</span></div>
+                  <div className="flex items-center justify-between gap-2"><p className="truncate text-xs text-ivory-mute">{c.last_message}</p>{c.unread > 0 && <span className="rounded-full bg-rose px-2 text-[10px] font-bold text-white">{c.unread}</span>}</div>
+                  {c.latest_order && <p className="truncate text-[10px] font-semibold text-gold-light">Booking {c.latest_order.code}</p>}</div>
               </button>))}
         </div>
         <div className={cn('flex min-h-0 flex-col bg-cream', !sel && 'hidden md:flex')}>
           {!sel ? <Empty title="Pilih percakapan" hint="Pilih customer di sebelah kiri untuk membalas." /> : <>
-            <div className="flex items-center gap-3 border-b border-ink/10 bg-white px-4 py-3">
-              <button className="rounded-full p-2 hover:bg-cream md:hidden" onClick={() => setSp({})}>←</button>
+            <div className="flex items-center gap-3 border-b border-ivory/10 bg-panel px-4 py-3">
+              <button className="rounded-full p-2 hover:bg-ivory/5 md:hidden" onClick={() => setSp({})}>←</button>
               <div className="min-w-0 flex-1"><p className="truncate font-bold">{name}</p>
-                <p className="text-xs text-ink-mute">{typing ? <span className="dots font-semibold text-gold-dark">sedang mengetik<span>.</span><span>.</span><span>.</span></span> : current ? (isOnline(current) ? '● Online' : current.last_seen ? `Terakhir online ${fmtDate(current.last_seen)} ${fmtTime(current.last_seen)}` : 'Offline') : ''}</p></div>
-              {current?.latest_order && <Link className="shrink-0 rounded-full bg-gold-soft px-3 py-1 text-xs font-bold text-gold-dark" to="/admin/pesanan" title={current.latest_order.package_name}>{current.latest_order.code}</Link>}
+                <p className="text-xs text-ivory-mute">{typing ? <span className="dots font-semibold text-gold-light">sedang mengetik<span>.</span><span>.</span><span>.</span></span> : current ? (isOnline(current) ? '● Online' : current.last_seen ? `Terakhir online ${fmtDate(current.last_seen)} ${fmtTime(current.last_seen)}` : 'Offline') : ''}</p></div>
+              {current?.latest_order && <Link className="shrink-0 rounded-full bg-gold-soft px-3 py-1 text-xs font-bold text-gold-light" to="/admin/pesanan" title={current.latest_order.package_name}>{current.latest_order.code}</Link>}
             </div>
             <ChatThread key={sel} mode="admin" customerId={sel} onTyping={onTyping} onActivity={refresh} />
           </>}

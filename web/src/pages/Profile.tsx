@@ -31,8 +31,8 @@ export default function Profile() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
       <div className="card flex items-center gap-4 p-5">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-xl font-bold text-white">{user.name[0]}</div>
-        <div className="min-w-0"><p className="truncate text-lg font-bold">{user.name}</p><p className="truncate text-sm text-ink-mute">{user.email}</p></div>
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gold text-xl font-bold text-night">{user.name[0]}</div>
+        <div className="min-w-0"><p className="truncate text-lg font-bold">{user.name}</p><p className="truncate text-sm text-ivory-mute">{user.email}</p></div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <Link to="/pesanan" className="card p-5 font-semibold hover:ring-2 hover:ring-gold">📋 Pesanan Saya</Link>
@@ -46,11 +46,11 @@ export default function Profile() {
         <button className="btn btn-dark" disabled={busy} onClick={save}>Simpan</button>
       </div>
       <div className="card p-5">
-        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-bold">Notifikasi</h2>{notifUnread > 0 && <button className="text-sm font-semibold text-gold-dark" onClick={readAll}>Tandai dibaca</button>}</div>
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-bold">Notifikasi</h2>{notifUnread > 0 && <button className="text-sm font-semibold text-gold-light" onClick={readAll}>Tandai dibaca</button>}</div>
         {notifs.loading ? <Spinner /> : !notifs.data?.notifications.length ? <Empty title="Belum ada notifikasi" /> :
-          <ul className="divide-y divide-ink/10">{notifs.data.notifications.map((n) => (
+          <ul className="divide-y divide-ivory/10">{notifs.data.notifications.map((n) => (
             <li key={n.id} className="flex gap-3 py-3">{!n.is_read && <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-rose" />}
-              <div><p className="text-sm font-semibold">{n.title}</p><p className="text-sm text-ink-soft">{n.body}</p><p className="mt-0.5 text-xs text-ink-mute">{fmtDate(n.created_at)} · {fmtTime(n.created_at)}</p></div></li>))}</ul>}
+              <div><p className="text-sm font-semibold">{n.title}</p><p className="text-sm text-ivory-soft">{n.body}</p><p className="mt-0.5 text-xs text-ivory-mute">{fmtDate(n.created_at)} · {fmtTime(n.created_at)}</p></div></li>))}</ul>}
       </div>
       <button className="btn btn-ghost w-full" onClick={() => { logout(); nav('/'); }}>Keluar</button>
     </div>

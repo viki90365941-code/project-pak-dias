@@ -21,10 +21,10 @@ export default function PackageDetail() {
   const info: [string, string][] = [['Ukuran', p.size || '-'], ['Kapasitas', `${p.capacity} tamu`], ['Dekorasi', p.decoration_detail || '-'], ['Estimasi pemasangan', p.setup_estimate || '-']];
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
-      <Link to="/paket" className="text-sm font-semibold text-gold-dark">← Semua paket</Link>
+      <Link to="/paket" className="text-sm font-semibold text-gold-light">← Semua paket</Link>
       <div className="mt-4 grid gap-8 lg:grid-cols-2">
         <div>
-          <div className="card aspect-[4/3] cursor-zoom-in overflow-hidden bg-gradient-to-br from-gold-soft to-cream-deep" onClick={() => main && setZoom(true)}>
+          <div className="card aspect-[4/3] cursor-zoom-in overflow-hidden bg-gradient-to-br from-gold/20 to-night-soft" onClick={() => main && setZoom(true)}>
             {main ? <img src={fileUrl(main)} alt={p.name} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center"><TentArt className="h-2/3" /></div>}
           </div>
           {p.images.length > 1 && (
@@ -35,16 +35,16 @@ export default function PackageDetail() {
         </div>
         <div className="space-y-5">
           <div>
-            <div className="flex flex-wrap gap-2"><span className="rounded-full bg-gold-soft px-3 py-1 text-xs font-semibold">{p.category}</span>{p.is_popular && <span className="rounded-full bg-rose px-3 py-1 text-xs font-bold text-white">Populer</span>}</div>
+            <div className="flex flex-wrap gap-2"><span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold">{p.category}</span>{p.is_popular && <span className="rounded-full bg-rose px-3 py-1 text-xs font-bold text-white">Populer</span>}</div>
             <h1 className="mt-2 text-3xl font-bold">{p.name}</h1>
-            <p className="mt-1 text-2xl font-bold text-gold-dark">{rupiah(p.price)}</p>
+            <p className="mt-1 text-2xl font-bold text-gold-light">{rupiah(p.price)}</p>
           </div>
-          <p className="text-ink-soft">{p.description}</p>
-          <dl className="grid grid-cols-2 gap-3">{info.map(([k, v]) => <div key={k} className="rounded-2xl bg-white p-3"><dt className="label !mb-0">{k}</dt><dd className="text-sm font-semibold">{v}</dd></div>)}</dl>
+          <p className="text-ivory-soft">{p.description}</p>
+          <dl className="grid grid-cols-2 gap-3">{info.map(([k, v]) => <div key={k} className="rounded-2xl bg-panel p-3"><dt className="label !mb-0">{k}</dt><dd className="text-sm font-semibold">{v}</dd></div>)}</dl>
           <div className="card p-5">
             <h2 className="mb-2 text-lg font-bold">Sudah termasuk</h2>
             <ul className="grid gap-1 text-sm sm:grid-cols-2">{p.includes.map((f) => <li key={f}>✔ {f}</li>)}</ul>
-            {p.excludes.length > 0 && <><h2 className="mb-2 mt-4 text-lg font-bold">Tidak termasuk</h2><ul className="grid gap-1 text-sm text-ink-mute sm:grid-cols-2">{p.excludes.map((f) => <li key={f}>✕ {f}</li>)}</ul></>}
+            {p.excludes.length > 0 && <><h2 className="mb-2 mt-4 text-lg font-bold">Tidak termasuk</h2><ul className="grid gap-1 text-sm text-ivory-mute sm:grid-cols-2">{p.excludes.map((f) => <li key={f}>✕ {f}</li>)}</ul></>}
           </div>
           <div className="flex gap-3">
             <Link to={`/booking?paket=${p.id}`} className="btn btn-gold flex-1">Sewa Tenda Ini</Link>

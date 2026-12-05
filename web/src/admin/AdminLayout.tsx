@@ -30,14 +30,14 @@ export default function AdminLayout() {
   if (user.role !== 'SUPER_ADMIN') return <Navigate to="/" replace />;
   return (
     <div className="flex min-h-[100dvh] flex-col md:flex-row">
-      <aside className="bg-ink text-cream md:sticky md:top-0 md:h-[100dvh] md:w-60 md:shrink-0">
+      <aside className="border-b border-gold/20 bg-night-soft text-ivory md:sticky md:top-0 md:h-[100dvh] md:w-60 md:shrink-0 md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-4 py-3 md:block md:py-6" style={{ paddingTop: 'calc(var(--safe-t) + 12px)' }}>
           <Logo className="h-10" dark />
-          <button className="text-xs text-cream/70 underline md:mt-4 md:block" onClick={() => { logout(); nav('/'); }}>Keluar</button>
+          <button className="text-xs text-ivory/70 underline md:mt-4 md:block" onClick={() => { logout(); nav('/'); }}>Keluar</button>
         </div>
         <nav className="no-scrollbar flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:px-3">
           {menu.map((m) => (
-            <NavLink key={m.to} to={m.to} end={m.end} className={({ isActive }) => cn('relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition md:rounded-2xl', isActive ? 'bg-gold text-white' : 'hover:bg-white/10')}>
+            <NavLink key={m.to} to={m.to} end={m.end} className={({ isActive }) => cn('relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition md:rounded-2xl', isActive ? 'bg-gold text-night' : 'hover:bg-ivory/10')}>
               <span>{m.icon}</span>{m.label}
               {m.label === 'Pesan' && unread > 0 && <span className="rounded-full bg-rose px-1.5 text-[10px] text-white">{unread}</span>}
             </NavLink>))}

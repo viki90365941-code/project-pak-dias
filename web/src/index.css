@@ -2,18 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); }
+:root { --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px); color-scheme: dark; }
 html, body, #root { height: 100%; }
-body { @apply bg-cream font-sans text-ink antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+body {
+  @apply bg-night font-sans text-ivory antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 90% 12%, rgba(201,162,39,.22), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 70%, rgba(201,162,39,.08), transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: auto, auto, 120px 120px, 120px 120px;
+  background-attachment: fixed;
+}
 h1, h2, h3 { @apply font-serif; }
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition active:scale-95 disabled:opacity-50 disabled:pointer-events-none; }
-.btn-gold { @apply bg-gradient-to-r from-gold to-gold-dark text-white shadow-soft hover:brightness-110; }
-.btn-dark { @apply bg-ink text-cream hover:bg-ink-soft; }
-.btn-ghost { @apply border border-ink/15 bg-white text-ink hover:border-gold; }
+.btn-gold { @apply bg-gradient-to-r from-gold to-gold-dark text-white shadow-glow hover:brightness-110; }
+.btn-dark { @apply border border-gold/40 bg-night-soft text-ivory hover:bg-night-deep; }
+.btn-ghost { @apply border border-gold/30 bg-transparent text-ivory hover:bg-gold/10; }
 .btn-danger { @apply bg-rose text-white hover:brightness-110; }
-.card { @apply rounded-3xl bg-white shadow-soft; }
-.input { @apply w-full rounded-2xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30; }
-.label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-mute; }
+.card { @apply rounded-3xl border border-gold/15 bg-panel shadow-soft; }
+.input { @apply w-full rounded-2xl border border-ivory/15 bg-night-soft px-4 py-3 text-sm text-ivory outline-none transition placeholder:text-ivory-mute/60 focus:border-gold focus:ring-2 focus:ring-gold/30; }
+.label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ivory-mute; }
 .fade-in { animation: fade .35s ease both; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .pop { animation: pop .2s ease both; }

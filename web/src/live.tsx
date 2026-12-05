@@ -49,7 +49,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[100] flex flex-col items-center gap-2 p-3" style={{ paddingTop: 'calc(var(--safe-t) + 12px)' }}>
         {toasts.map((t) => (
-          <div key={t.id} className={`pop pointer-events-auto max-w-md rounded-2xl px-4 py-3 text-sm shadow-soft ${t.kind === 'err' ? 'bg-rose text-white' : 'bg-ink text-cream'}`}>{t.msg}</div>
+          <div key={t.id} className={`pop pointer-events-auto max-w-md rounded-2xl px-4 py-3 text-sm shadow-soft ${t.kind === 'err' ? 'bg-rose text-white' : 'border border-gold/30 bg-panel text-ivory'}`}>{t.msg}</div>
         ))}
       </div>
     </Ctx.Provider>

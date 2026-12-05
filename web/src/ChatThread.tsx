@@ -126,23 +126,23 @@ export default function ChatThread({ mode, customerId, orderId, initialText = ''
   return (
     <>
       <div className="flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-4" onClick={() => setMenu(false)}>
-        {msgs.length === 0 && <p className="mx-auto mt-10 max-w-xs rounded-2xl bg-white p-4 text-center text-sm text-ink-mute shadow-soft">Belum ada percakapan. Tulis pesan pertama Anda 👋</p>}
+        {msgs.length === 0 && <p className="mx-auto mt-10 max-w-xs rounded-2xl bg-panel p-4 text-center text-sm text-ivory-mute shadow-soft">Belum ada percakapan. Tulis pesan pertama Anda 👋</p>}
         {msgs.map((m) => {
           const mine = mode === 'admin' ? m.from_admin : !m.from_admin;
           const day = dayLabel(m.created_at);
           const showDay = day !== lastDay; lastDay = day;
           return (
             <div key={m.id}>
-              {showDay && <div className="my-3 text-center"><span className="rounded-full bg-ink/10 px-3 py-1 text-[11px] font-semibold text-ink-soft">{day}</span></div>}
+              {showDay && <div className="my-3 text-center"><span className="rounded-full bg-ivory/10 px-3 py-1 text-[11px] font-semibold text-ivory-soft">{day}</span></div>}
               <div className={cn('flex pop', mine ? 'justify-end' : 'justify-start')}>
-                <div className={cn('max-w-[82%] overflow-hidden rounded-2xl text-sm shadow-sm', mine ? 'rounded-br-md bg-gradient-to-br from-gold to-gold-dark text-white' : 'rounded-bl-md bg-white', m.pending && 'opacity-70')}>
+                <div className={cn('max-w-[82%] overflow-hidden rounded-2xl text-sm shadow-sm', mine ? 'rounded-br-md bg-gradient-to-br from-gold to-gold-dark text-white' : 'rounded-bl-md bg-panel', m.pending && 'opacity-70')}>
                   {m.message_type === 'IMAGE' && m.image_url && <button className="block" onClick={() => setZoom(fileUrl(m.image_url))}><img src={fileUrl(m.image_url)} alt="Foto" loading="lazy" className="max-h-72 w-full object-cover" /></button>}
                   {m.message_type === 'LOCATION' && m.latitude != null && m.longitude != null && (
                     <div className="space-y-2 p-3"><div className="flex items-center gap-2 font-bold">📍 Lokasi</div>
-                      <p className={cn('text-xs', mine ? 'text-white/90' : 'text-ink-mute')}>{m.body || 'Lokasi dibagikan'}</p>
-                      <a href={mapsUrl(m.latitude, m.longitude)} target="_blank" rel="noreferrer" className={cn('block rounded-full px-4 py-2 text-center text-xs font-bold', mine ? 'bg-white text-gold-dark' : 'bg-ink text-cream')}>Lihat Lokasi</a></div>)}
+                      <p className={cn('text-xs', mine ? 'text-white/90' : 'text-ivory-mute')}>{m.body || 'Lokasi dibagikan'}</p>
+                      <a href={mapsUrl(m.latitude, m.longitude)} target="_blank" rel="noreferrer" className={cn('block rounded-full px-4 py-2 text-center text-xs font-bold', mine ? 'bg-night/70 text-gold-light' : 'bg-gold text-night')}>Lihat Lokasi</a></div>)}
                   {m.message_type !== 'LOCATION' && m.body && <p className="whitespace-pre-wrap break-words px-3 pb-1 pt-2">{m.body}</p>}
-                  <div className={cn('flex items-center justify-end gap-1 px-3 pb-1.5 pt-0.5 text-[10px]', mine ? 'text-white/80' : 'text-ink-mute')}>
+                  <div className={cn('flex items-center justify-end gap-1 px-3 pb-1.5 pt-0.5 text-[10px]', mine ? 'text-white/80' : 'text-ivory-mute')}>
                     {fmtTime(m.created_at)}{mine && <span className={m.is_read ? 'font-bold text-white' : ''}>{m.pending ? '…' : m.is_read ? '✓✓' : '✓'}</span>}
                   </div>
                 </div>
@@ -153,9 +153,9 @@ export default function ChatThread({ mode, customerId, orderId, initialText = ''
         <div ref={endRef} />
       </div>
 
-      <div className="relative border-t border-ink/10 bg-white/95 px-3 pt-2 backdrop-blur" style={{ paddingBottom: 'calc(var(--safe-b) + 8px)' }}>
+      <div className="relative border-t border-ivory/10 bg-panel/95 px-3 pt-2 backdrop-blur" style={{ paddingBottom: 'calc(var(--safe-b) + 8px)' }}>
         {menu && (
-          <div className="pop absolute bottom-full left-3 mb-2 w-48 overflow-hidden rounded-2xl bg-white shadow-soft">
+          <div className="pop absolute bottom-full left-3 mb-2 w-48 overflow-hidden rounded-2xl bg-panel shadow-soft">
             {[['🖼️', 'Galeri', () => galleryRef.current?.click()], ['📷', 'Kamera', () => cameraRef.current?.click()], ['📍', 'Lokasi', () => { setMenu(false); setLocOpen(true); }]].map(([i, l, fn]: any) => (
               <button key={l} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold hover:bg-cream" onClick={fn}>{i} {l}</button>))}
           </div>)}
@@ -164,7 +164,7 @@ export default function ChatThread({ mode, customerId, orderId, initialText = ''
         <div className="flex items-end gap-2">
           <button aria-label="Lampiran" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream text-xl font-bold transition active:scale-90" onClick={() => setMenu((v) => !v)}>＋</button>
           <textarea rows={1} value={text} placeholder="Tulis pesan…" maxLength={2000}
-            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-3xl border border-ink/15 bg-white px-4 py-3 text-sm outline-none focus:border-gold"
+            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-3xl border border-ivory/15 bg-panel px-4 py-3 text-sm outline-none focus:border-gold"
             onChange={(e) => { setText(e.target.value); emitTyping(); }}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(min-width: 768px)').matches) { e.preventDefault(); sendText(); } }} />
           <button aria-label="Kirim" disabled={!text.trim() || sending} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold to-gold-dark text-white transition active:scale-90 disabled:opacity-40" onClick={sendText}>➤</button>
@@ -188,14 +188,14 @@ function LocationModal({ onClose, onSend, onAddress }: { onClose: () => void; on
   };
   return (
     <Modal title="Kirim Lokasi" onClose={onClose}>
-      {state === 'ask' && <div className="space-y-4 text-center"><p className="text-sm text-ink-soft">Aplikasi akan meminta izin lokasi hanya untuk mengirim titik lokasi Anda ke chat. Anda juga bisa mengetik alamat secara manual.</p>
+      {state === 'ask' && <div className="space-y-4 text-center"><p className="text-sm text-ivory-soft">Aplikasi akan meminta izin lokasi hanya untuk mengirim titik lokasi Anda ke chat. Anda juga bisa mengetik alamat secara manual.</p>
         <button className="btn btn-gold w-full" onClick={request}>📍 Gunakan lokasi saya</button><button className="btn btn-ghost w-full" onClick={() => setState('denied')}>Ketik alamat manual</button></div>}
       {state === 'loading' && <Spinner label="Mencari lokasi Anda…" />}
       {state === 'ready' && pos && <div className="space-y-4">
         <iframe title="Pratinjau lokasi" className="h-52 w-full rounded-2xl border-0" loading="lazy" src={`https://www.openstreetmap.org/export/embed.html?bbox=${pos.lon - 0.005},${pos.lat - 0.005},${pos.lon + 0.005},${pos.lat + 0.005}&layer=mapnik&marker=${pos.lat},${pos.lon}`} />
         <input className="input" value={label} maxLength={100} onChange={(e) => setLabel(e.target.value)} aria-label="Keterangan lokasi" />
         <button className="btn btn-gold w-full" onClick={() => onSend(pos.lat, pos.lon, label.trim() || 'Lokasi')}>Kirim Lokasi</button></div>}
-      {state === 'denied' && <div className="space-y-4"><p className="rounded-2xl bg-gold-soft p-3 text-sm">Lokasi otomatis tidak tersedia. Ketik alamat lokasi secara manual.</p>
+      {state === 'denied' && <div className="space-y-4"><p className="rounded-2xl bg-gold/15 p-3 text-sm">Lokasi otomatis tidak tersedia. Ketik alamat lokasi secara manual.</p>
         <textarea className="input" rows={3} value={addr} onChange={(e) => setAddr(e.target.value)} placeholder="Alamat lengkap lokasi acara" />
         <button className="btn btn-gold w-full" disabled={addr.trim().length < 5} onClick={() => onAddress(addr.trim())}>Kirim Alamat</button></div>}
     </Modal>

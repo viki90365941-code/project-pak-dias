@@ -21,19 +21,19 @@ export function Dashboard() {
       <h1 className="text-3xl font-bold">Dashboard</h1>
       {error ? <ErrorBox message={error} onRetry={reload} /> : (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-          {cards.map(([k, l, i]) => <div key={k} className="card p-5">{loading ? <Skeleton className="h-14" /> : <><div className="text-2xl">{i}</div><p className="mt-1 text-3xl font-bold">{data?.stats[k] ?? 0}</p><p className="text-xs font-semibold text-ink-mute">{l}</p></>}</div>)}
+          {cards.map(([k, l, i]) => <div key={k} className="card p-5">{loading ? <Skeleton className="h-14" /> : <><div className="text-2xl">{i}</div><p className="mt-1 text-3xl font-bold">{data?.stats[k] ?? 0}</p><p className="text-xs font-semibold text-ivory-mute">{l}</p></>}</div>)}
         </div>)}
       <div className="card p-5">
         <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-bold">Kalender Pesanan</h2>
           <div className="flex items-center gap-2"><button className="btn btn-ghost !px-3 !py-1" onClick={() => shift(-1)}>‹</button><span className="w-36 text-center text-sm font-semibold">{new Date(y, m - 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}</span><button className="btn btn-ghost !px-3 !py-1" onClick={() => shift(1)}>›</button></div></div>
         {cal.error ? <ErrorBox message={cal.error} onRetry={cal.reload} /> : (
           <div className="grid grid-cols-7 gap-1 text-center text-xs">
-            {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((d) => <div key={d} className="py-1 font-semibold text-ink-mute">{d}</div>)}
+            {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((d) => <div key={d} className="py-1 font-semibold text-ivory-mute">{d}</div>)}
             {Array.from({ length: offset }).map((_, i) => <div key={'e' + i} />)}
             {Array.from({ length: days }, (_, i) => i + 1).map((d) => {
               const ev = byDay[d];
               return <div key={d} title={ev?.map((e) => `${e.customer_name} — ${e.package_name}`).join('\n')} className={cn('min-h-[3.5rem] rounded-xl p-1 text-left', ev ? 'bg-gold-soft ring-1 ring-gold' : 'bg-cream')}>
-                <span className="font-semibold">{d}</span>{ev?.map((e) => <p key={e.id} className="truncate text-[10px] font-semibold text-gold-dark">{e.customer_name}</p>)}</div>;
+                <span className="font-semibold">{d}</span>{ev?.map((e) => <p key={e.id} className="truncate text-[10px] font-semibold text-gold-light">{e.customer_name}</p>)}</div>;
             })}
           </div>)}
       </div>
@@ -60,9 +60,9 @@ export function AdminPackages() {
           <div key={p.id} className="card overflow-hidden">
             <div className="aspect-video bg-gold-soft">{p.cover && <img src={fileUrl(p.cover)} alt="" className="h-full w-full object-cover" />}</div>
             <div className="space-y-2 p-4">
-              <div className="flex flex-wrap items-center gap-2"><h3 className="text-lg font-bold">{p.name}</h3>{p.is_popular && <span className="rounded-full bg-rose px-2 py-0.5 text-[10px] font-bold text-white">Populer</span>}{!p.is_active && <span className="rounded-full bg-stone-300 px-2 py-0.5 text-[10px] font-bold">Nonaktif</span>}</div>
-              <p className="font-bold text-gold-dark">{rupiah(p.price)}</p>
-              <p className="text-xs text-ink-mute">{p.category} · {p.capacity} tamu · {p.images.length} foto</p>
+              <div className="flex flex-wrap items-center gap-2"><h3 className="text-lg font-bold">{p.name}</h3>{p.is_popular && <span className="rounded-full bg-rose px-2 py-0.5 text-[10px] font-bold text-white">Populer</span>}{!p.is_active && <span className="rounded-full bg-ivory/15 px-2 py-0.5 text-[10px] font-bold text-ivory-soft">Nonaktif</span>}</div>
+              <p className="font-bold text-gold-light">{rupiah(p.price)}</p>
+              <p className="text-xs text-ivory-mute">{p.category} · {p.capacity} tamu · {p.images.length} foto</p>
               <div className="flex gap-2 pt-1"><button className="btn btn-ghost flex-1 !py-2" onClick={() => setEditing(p)}>Edit</button><button className="btn btn-danger !py-2" onClick={() => del(p)}>Hapus</button></div>
             </div>
           </div>))}</div>}
@@ -126,12 +126,12 @@ function PackageForm({ pkg, onClose, onSaved }: { pkg: Pkg | null; onClose: () =
         </div>
         <button className="btn btn-gold w-full" disabled={busy}>{busy ? 'Menyimpan…' : 'Simpan Paket'}</button>
       </form>
-      <div className="mt-6 border-t border-ink/10 pt-5">
+      <div className="mt-6 border-t border-ivory/10 pt-5">
         <h3 className="mb-3 text-lg font-bold">Foto Paket</h3>
-        {!cur ? <p className="text-sm text-ink-mute">Simpan paket dulu, lalu tambahkan foto.</p> : <>
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">{cur.images.map((im) => <div key={im.id} className="relative aspect-square overflow-hidden rounded-2xl bg-white"><img src={fileUrl(im.url)} alt="" className="h-full w-full object-cover" /><button type="button" aria-label="Hapus foto" onClick={() => delImg(im.id)} className="absolute right-1 top-1 rounded-full bg-ink/80 px-2 text-xs text-white">✕</button></div>)}</div>
+        {!cur ? <p className="text-sm text-ivory-mute">Simpan paket dulu, lalu tambahkan foto.</p> : <>
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">{cur.images.map((im) => <div key={im.id} className="relative aspect-square overflow-hidden rounded-2xl bg-panel"><img src={fileUrl(im.url)} alt="" className="h-full w-full object-cover" /><button type="button" aria-label="Hapus foto" onClick={() => delImg(im.id)} className="absolute right-1 top-1 rounded-full bg-night/80 px-2 text-xs text-white">✕</button></div>)}</div>
           <label className="btn btn-ghost mt-3 cursor-pointer">＋ Unggah foto<input type="file" hidden multiple accept="image/jpeg,image/png,image/webp" onChange={(e) => { upload(e.target.files); e.target.value = ''; }} /></label>
-          <p className="mt-2 text-xs text-ink-mute">JPG/PNG/WebP, maks 5 MB per foto. Foto pertama menjadi foto utama.</p></>}
+          <p className="mt-2 text-xs text-ivory-mute">JPG/PNG/WebP, maks 5 MB per foto. Foto pertama menjadi foto utama.</p></>}
       </div>
     </Modal>
   );
@@ -147,10 +147,10 @@ export function AdminNews() {
     <div className="space-y-5">
       <div className="flex items-center justify-between"><h1 className="text-3xl font-bold">Kelola Berita</h1><button className="btn btn-gold" onClick={() => setEditing('new')}>＋ Tambah Berita</button></div>
       {loading ? <Spinner /> : error ? <ErrorBox message={error} onRetry={reload} /> : !data?.news.length ? <Empty title="Belum ada berita" /> :
-        <div className="card divide-y divide-ink/10">{data.news.map((n) => (
+        <div className="card divide-y divide-ivory/10">{data.news.map((n) => (
           <div key={n.id} className="flex items-center gap-4 p-4">
             <div className="h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-gold-soft">{n.thumbnail && <img src={fileUrl(n.thumbnail)} alt="" className="h-full w-full object-cover" />}</div>
-            <div className="min-w-0 flex-1"><p className="truncate font-bold">{n.title}</p><p className="text-xs text-ink-mute">{fmtDate(n.published_at)}{new Date(n.published_at) > new Date() && ' · Terjadwal'}</p></div>
+            <div className="min-w-0 flex-1"><p className="truncate font-bold">{n.title}</p><p className="text-xs text-ivory-mute">{fmtDate(n.published_at)}{new Date(n.published_at) > new Date() && ' · Terjadwal'}</p></div>
             <button className="btn btn-ghost !py-2" onClick={() => setEditing(n)}>Edit</button><button className="btn btn-danger !py-2" onClick={() => del(n)}>Hapus</button>
           </div>))}</div>}
       {editing && <NewsForm item={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); reload(); }} />}

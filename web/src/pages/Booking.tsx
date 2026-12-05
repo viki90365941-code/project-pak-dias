@@ -34,7 +34,7 @@ export default function Booking() {
 
   if (!user) return (
     <div className="mx-auto max-w-md px-4 py-14 text-center"><Logo className="mx-auto h-14" />
-      <h1 className="mt-4 text-2xl font-bold">Masuk untuk memesan</h1><p className="mt-1 text-ink-mute">Akun dibutuhkan agar pesanan dan chat dengan admin tersimpan.</p>
+      <h1 className="mt-4 text-2xl font-bold">Masuk untuk memesan</h1><p className="mt-1 text-ivory-mute">Akun dibutuhkan agar pesanan dan chat dengan admin tersimpan.</p>
       <Link to={`/masuk?next=${encodeURIComponent('/booking' + (sp.get('paket') ? '?paket=' + sp.get('paket') : ''))}`} className="btn btn-gold mt-5">Masuk / Daftar</Link></div>
   );
   if (loading) return <Spinner />;
@@ -61,7 +61,7 @@ export default function Booking() {
   return (
     <form onSubmit={submit} className="mx-auto grid max-w-5xl gap-6 px-4 py-8 lg:grid-cols-[1fr_360px]">
       <div className="space-y-6">
-        <div><h1 className="text-3xl font-bold">Pemesanan Tenda</h1><p className="text-ink-mute">Isi data berikut, lalu cek ringkasan sebelum mengirim.</p></div>
+        <div><h1 className="text-3xl font-bold">Pemesanan Tenda</h1><p className="text-ivory-mute">Isi data berikut, lalu cek ringkasan sebelum mengirim.</p></div>
         <section className="card space-y-4 p-5">
           <h2 className="text-lg font-bold">Pilihan Tenda</h2>
           <Field label="Paket"><select className="input" required value={f.package_id} onChange={set('package_id')}><option value="">Pilih paket…</option>{data.packages.map((p) => <option key={p.id} value={p.id}>{p.name} — {rupiah(p.price)}</option>)}</select></Field>
@@ -84,11 +84,11 @@ export default function Booking() {
             <Field label="Jenis acara"><select className="input" value={f.event_type} onChange={set('event_type')}>{EVENT_TYPES.map((t) => <option key={t}>{t}</option>)}</select></Field>
             <Field label="Jumlah tamu"><input className="input" type="number" min={1} required value={f.guest_count} onChange={set('guest_count')} /></Field>
           </div>
-          {avail && <p className={`rounded-2xl px-4 py-3 text-sm font-semibold ${avail.available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-soft text-rose'}`}>{avail.available ? '✔ ' : '✕ '}{avail.message}</p>}
+          {avail && <p className={`rounded-2xl px-4 py-3 text-sm font-semibold ${avail.available ? 'bg-emerald-400/15 text-emerald-300' : 'bg-rose/15 text-rose'}`}>{avail.available ? '✔ ' : '✕ '}{avail.message}</p>}
           <Field label="Lokasi acara"><textarea className="input" rows={2} required minLength={5} value={f.location} onChange={set('location')} placeholder="Alamat lengkap lokasi acara" /></Field>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn btn-ghost !py-2" onClick={useMyLocation}>📍 Gunakan lokasi saya (opsional)</button>
-            {coords && <span className="text-xs text-emerald-700">Titik tersimpan ({coords.lat.toFixed(4)}, {coords.lon.toFixed(4)})</span>}
+            {coords && <span className="text-xs text-emerald-300">Titik tersimpan ({coords.lat.toFixed(4)}, {coords.lon.toFixed(4)})</span>}
           </div>
           <Field label="Catatan atau permintaan khusus"><textarea className="input" rows={3} value={f.notes} onChange={set('notes')} placeholder="Contoh: Saya ingin dekorasi warna putih dan gold." /></Field>
         </section>
@@ -99,12 +99,12 @@ export default function Booking() {
           <h2 className="text-lg font-bold">Ringkasan Pesanan</h2>
           <dl className="space-y-2 text-sm">
             {([['Pelanggan', f.customer_name || '-'], ['Tenda', pkg ? `${pkg.name}` : '-'], ['Jumlah', String(f.quantity)], ['Tanggal', f.event_date ? fmtDate(f.event_date) : '-'], ['Lokasi', f.location || '-']] as [string, string][]).map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4"><dt className="text-ink-mute">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>))}
+              <div key={k} className="flex justify-between gap-4"><dt className="text-ivory-mute">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>))}
           </dl>
-          <div className="flex items-end justify-between border-t border-ink/10 pt-3"><span className="text-ink-mute">Total</span><span className="text-2xl font-bold text-gold-dark">{rupiah(total)}</span></div>
-          {err && <p className="rounded-2xl bg-rose-soft px-4 py-3 text-sm text-rose">{err}</p>}
+          <div className="flex items-end justify-between border-t border-ivory/10 pt-3"><span className="text-ivory-mute">Total</span><span className="text-2xl font-bold text-gold-light">{rupiah(total)}</span></div>
+          {err && <p className="rounded-2xl bg-rose/15 px-4 py-3 text-sm text-rose">{err}</p>}
           <button className="btn btn-gold w-full" disabled={busy}>{busy ? 'Mengirim…' : 'Kirim Pesanan'}</button>
-          <p className="text-center text-xs text-ink-mute">Pembayaran dikonfirmasi admin lewat chat di aplikasi.</p>
+          <p className="text-center text-xs text-ivory-mute">Pembayaran dikonfirmasi admin lewat chat di aplikasi.</p>
         </div>
       </aside>
     </form>
